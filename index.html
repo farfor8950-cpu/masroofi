@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#123c32">
+<title>Masroofi | مصروفي</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
+<meta name="claude:search" content="مصروفي: متتبع مصروفات ودخل وميزانية شهرية بالعربية والإنجليزية، مع عدة عملات وتقارير ونسخ احتياطي.">
+<style>
+:root{--dark:#123c32;--green:#1f8065;--mint:#e9f5ef;--gold:#d8b45b;--bg:#f4f7f5;--ink:#1b2924;--muted:#718078;--red:#c65b56}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Arial,"Noto Sans Arabic",sans-serif;color:var(--ink)}
+.app{max-width:520px;min-height:100vh;margin:auto;background:#fff;box-shadow:0 0 30px #102d2010;padding-bottom:84px}
+header{background:linear-gradient(135deg,#123c32,#1f8065);color:white;padding:22px 20px 26px;border-radius:0 0 26px 26px}
+.top{display:flex;justify-content:space-between;align-items:center}.brand{font-weight:800;font-size:23px;letter-spacing:.2px}.brand span{color:#e4c875}
+button,select,input{font:inherit}button{cursor:pointer;border:0}
+.lang{background:#ffffff20;color:white;border:1px solid #ffffff55;border-radius:20px;padding:8px 12px}
+.greeting{font-size:13px;opacity:.8;margin-top:24px}.balance-label{font-size:14px;opacity:.85;margin-top:8px}.balance{font-size:34px;font-weight:800;margin:5px 0 16px;direction:ltr;text-align:right}
+.summary{display:grid;grid-template-columns:1fr 1fr;gap:10px}.sum{background:#ffffff18;border:1px solid #ffffff22;border-radius:15px;padding:12px}.sum small{opacity:.8}.sum strong{display:block;font-size:18px;margin-top:7px;direction:ltr;text-align:right}
+main{padding:18px}.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 22px}.action{padding:14px;border-radius:14px;color:white;font-weight:700}.expense{background:var(--green)}.income{background:var(--dark)}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:18px 0 12px}.section-head h3{margin:0;font-size:17px}.muted{color:var(--muted);font-size:12px}
+.card{border:1px solid #e8eeea;border-radius:16px;padding:15px;margin-bottom:12px}
+.budget-line{height:9px;background:#edf1ee;border-radius:9px;overflow:hidden;margin:12px 0 7px}.budget-fill{height:100%;background:var(--green);width:0%;border-radius:9px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.transaction{display:flex;align-items:center;gap:11px;padding:12px 0;border-bottom:1px solid #edf1ee}.transaction:last-child{border:0}.bubble{width:38px;height:38px;border-radius:12px;background:var(--mint);display:grid;place-items:center;font-size:18px}.txname{font-weight:700;font-size:14px}.txdate{font-size:11px;color:var(--muted);margin-top:4px}.amount{font-weight:700;direction:ltr;white-space:nowrap}.positive{color:var(--green)}.negative{color:var(--red)}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(520px,100%);display:flex;justify-content:space-around;background:#fff;border-top:1px solid #e8eeea;padding:10px 4px calc(10px + env(safe-area-inset-bottom));z-index:3}
+nav button{background:none;color:var(--muted);font-size:11px;display:grid;gap:4px;justify-items:center}nav button.active{color:var(--green);font-weight:800}nav b{font-size:19px}
+.screen{display:none}.screen.active{display:block}
+.field{margin:12px 0}.field label{display:block;font-size:13px;font-weight:700;margin-bottom:7px}.field input,.field select{width:100%;padding:13px;border:1px solid #dce5df;border-radius:12px;background:#fff;outline:none}
+.primary{width:100%;padding:14px;border-radius:12px;background:var(--green);color:white;font-weight:800;margin-top:8px}.secondary{background:var(--mint);color:var(--dark);padding:10px 13px;border-radius:10px}
+.tabs{display:flex;gap:8px;margin:12px 0}.tabs button{flex:1;padding:10px;border-radius:10px;background:#edf3ef;color:var(--dark)}.tabs button.sel{background:var(--dark);color:white}
+.empty{text-align:center;color:var(--muted);padding:24px 5px;font-size:13px}
+.reportbox{background:var(--mint);border-radius:15px;padding:16px;margin-bottom:12px}.reportbox strong{font-size:22px;display:block;margin-top:8px}
+footer{text-align:center;color:#9aa69f;font-size:10px;padding:18px}
+.cur{background:#ffffff20;color:#fff;border:1px solid #ffffff55;border-radius:20px;padding:7px}.cur option{color:#000}
+.mini{background:none;color:var(--muted);padding:4px 6px}.mini.ask{color:var(--red);font-weight:800}
+textarea{width:100%;min-height:90px;border-radius:12px;padding:10px;direction:ltr;margin:8px 0}
+.msg{color:var(--red);font-size:13px;min-height:18px}
+header{padding-top:calc(22px + env(safe-area-inset-top,0px))}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0e1512;--ink:#e6eee9;--mint:#1b2f27;--muted:#94a59c;--dark:#245a49}.app,nav,.field input,.field select,textarea{background:#141d19;color:var(--ink)}.card,nav,.field input,.field select,.transaction,textarea{border-color:#2a3831}.budget-line,.tabs button{background:#26332d;color:var(--ink)}.secondary{color:var(--ink)}.tabs button.sel{background:var(--green)}}
+</style></head>
+<body><div class="app">
+<header>
+ <div class="top"><div class="brand">Masroofi<span>.</span></div><select class="cur" id="viewCur" aria-label="currency"></select><button class="lang" id="langBtn">English</button></div>
+ <div class="greeting" id="greeting">أهلاً بيك في مصروفي</div>
+ <div class="balance-label" id="balanceLabel">رصيدك الحالي</div><div class="balance" id="balance">0.00 SDG</div>
+ <div class="summary"><div class="sum"><small id="incomeLabel">إجمالي الدخل</small><strong id="incomeTotal">0.00</strong></div><div class="sum"><small id="expenseLabel">إجمالي المصروفات</small><strong id="expenseTotal">0.00</strong></div></div>
+</header>
+<main>
+<section class="screen active" id="home">
+ <div class="actions"><button class="action expense" onclick="openForm('expense')"><span id="addExpenseText">＋ إضافة مصروف</span></button><button class="action income" onclick="openForm('income')"><span id="addIncomeText">＋ إضافة دخل</span></button></div>
+ <div class="section-head"><h3 id="budgetTitle">ميزانية الشهر</h3><span class="muted" id="budgetCaption">المصروف من الميزانية</span></div>
+ <div class="card"><div class="row"><strong id="budgetAmount">0 / 0 SDG</strong><button class="secondary" onclick="show('budget')" id="editBudget">تعديل</button></div><div class="budget-line"><div class="budget-fill" id="budgetFill"></div></div><div class="row muted"><span id="spentText">تم صرف 0</span><span id="remainText">المتبقي 0</span></div></div>
+ <div class="section-head"><h3 id="recentTitle">آخر العمليات</h3><button class="secondary" onclick="show('history')" id="seeAll">عرض الكل</button></div>
+ <div class="card" id="recentList"><div class="empty">لا توجد عمليات حتى الآن</div></div>
+</section>
+<section class="screen" id="formScreen">
+ <div class="section-head"><h3 id="formTitle">إضافة عملية</h3><button class="secondary" onclick="show('home')" id="cancel">رجوع</button></div>
+ <div class="tabs"><button id="expenseTab" class="sel" onclick="setType('expense')">مصروف</button><button id="incomeTab" onclick="setType('income')">دخل</button></div>
+ <div class="field"><label id="amountLabel">المبلغ</label><input id="amountInput" type="number" min="0.01" step="0.01" placeholder="مثلاً 2500"></div>
+ <div class="field"><label id="categoryLabel">التصنيف</label><select id="categoryInput"></select></div>
+ <div class="field"><label id="noteLabel">ملاحظة (اختياري)</label><input id="noteInput" placeholder="اكتب وصفاً مختصراً"></div>
+ <div class="field"><label id="currencyLabel">العملة</label><select id="currencyInput"><option>SDG</option><option>USD</option><option>EUR</option><option>SAR</option><option>EGP</option></select></div>
+ <div class="field"><label id="dateLabel"></label><input id="dateInput" type="date"></div>
+ <div class="msg" id="msg" role="alert"></div>
+ <button class="primary" onclick="saveTransaction()" id="saveBtn">حفظ العملية</button>
+</section>
+<section class="screen" id="history">
+ <div class="section-head"><h3 id="historyTitle">سجل العمليات</h3><button class="secondary" onclick="show('home')" id="backHome">الرئيسية</button></div>
+ <div id="historyList" class="card"></div>
+</section>
+<section class="screen" id="budget">
+ <div class="section-head"><h3 id="budgetPageTitle">إعداد الميزانية</h3><button class="secondary" onclick="show('home')" id="backHome2">رجوع</button></div>
+ <div class="field"><label id="monthlyLabel">الميزانية الشهرية (SDG)</label><input id="budgetInput" type="number" min="0" placeholder="مثلاً 200000"></div>
+ <button class="primary" onclick="saveBudget()" id="saveBudgetBtn">حفظ الميزانية</button>
+ <div class="card" style="margin-top:15px"><div class="muted" id="budgetHint">حدد مبلغاً شهرياً لمتابعة مصروفاتك.</div></div>
+</section>
+<section class="screen" id="reports">
+ <div class="section-head"><h3 id="reportsTitle">التقارير</h3></div>
+ <div class="reportbox"><span id="reportIncome">إجمالي الدخل</span><strong id="reportIncomeVal">0 SDG</strong></div>
+ <div class="reportbox"><span id="reportExpense">إجمالي المصروفات</span><strong id="reportExpenseVal">0 SDG</strong></div>
+ <div class="reportbox"><span id="reportNet">صافي الرصيد</span><strong id="reportNetVal">0 SDG</strong></div>
+ <div class="card" id="cats"></div>
+ <div class="card"><strong id="backupTitle"></strong><div class="muted" id="backupHint"></div><textarea id="backup"></textarea><div class="row"><button class="secondary" id="expBtn" onclick="exportData()"></button><button class="secondary" id="impBtn" onclick="importData()"></button></div><div class="msg" id="bmsg"></div></div>
+ <div class="card"><div class="row"><span id="transactionsCount">عدد العمليات</span><strong id="countVal">0</strong></div></div>
+</section>
+</main>
+<nav><button class="active" data-screen="home" onclick="show('home')"><b>⌂</b><span id="navHome">الرئيسية</span></button><button data-screen="history" onclick="show('history')"><b>☷</b><span id="navHistory">السجل</span></button><button data-screen="budget" onclick="show('budget')"><b>▤</b><span id="navBudget">الميزانية</span></button><button data-screen="reports" onclick="show('reports')"><b>◔</b><span id="navReports">التقارير</span></button></nav>
+<footer>Masroofi — Your Money. Your Control.</footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const load=(k,d)=>{try{return localStorage.getItem(k)??d}catch(e){return d}};
+const store=(k,v)=>{try{localStorage.setItem(k,v);return true}catch(e){return false}};
+const CUR=['SDG','USD','EUR','SAR','EGP'];
+let lang=load('masroofi_lang','ar'),type='expense',editId=null,cur=load('masroofi_cur','SDG'),tx=[],budgets={};
+try{tx=JSON.parse(load('masroofi_tx','[]'))}catch(e){}
+try{budgets=JSON.parse(load('masroofi_budgets','{}'))}catch(e){}
+const words={
+ar:{greeting:'أهلاً بيك في مصروفي',balance:'رصيدك الحالي',income:'إجمالي الدخل',expense:'إجمالي المصروفات',addExpense:'＋ إضافة مصروف',addIncome:'＋ إضافة دخل',budget:'ميزانية الشهر',caption:'المصروف من الميزانية',edit:'تعديل',spent:'تم صرف',remain:'المتبقي',recent:'آخر العمليات',all:'عرض الكل',no:'لا توجد عمليات حتى الآن',form:'إضافة عملية',cancel:'رجوع',amount:'المبلغ',category:'التصنيف',note:'ملاحظة (اختياري)',currency:'العملة',save:'حفظ العملية',history:'سجل العمليات',home:'الرئيسية',budgetPage:'إعداد الميزانية',monthly:'الميزانية الشهرية (SDG)',saveBudget:'حفظ الميزانية',hint:'حدد مبلغاً شهرياً لمتابعة مصروفاتك.',reports:'التقارير',net:'صافي الرصيد',count:'عدد العمليات',expenseTab:'مصروف',incomeTab:'دخل',notePlaceholder:'اكتب وصفاً مختصراً',catsE:['طعام','مواصلات','سكن','فواتير','صحة','تعليم','تسوق','أخرى'],catsI:['راتب','عمل حر','مشروع','هدية','أخرى'],back:'رجوع'},
+en:{greeting:'Welcome to Masroofi',balance:'Current balance',income:'Total income',expense:'Total expenses',addExpense:'＋ Add expense',addIncome:'＋ Add income',budget:'Monthly budget',caption:'Budget spending',edit:'Edit',spent:'Spent',remain:'Remaining',recent:'Recent transactions',all:'View all',no:'No transactions yet',form:'Add transaction',cancel:'Back',amount:'Amount',category:'Category',note:'Note (optional)',currency:'Currency',save:'Save transaction',history:'Transaction history',home:'Home',budgetPage:'Set budget',monthly:'Monthly budget (SDG)',saveBudget:'Save budget',hint:'Set a monthly amount to track your spending.',reports:'Reports',net:'Net balance',count:'Transactions',expenseTab:'Expense',incomeTab:'Income',notePlaceholder:'Write a short description',catsE:['Food','Transport','Housing','Bills','Health','Education','Shopping','Other'],catsI:['Salary','Freelance','Business','Gift','Other'],back:'Back'}
+};
+function money(n,c='SDG'){return Number(n||0).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})+' '+c}
+const L=(a,e)=>lang==='ar'?a:e;
+const today=()=>{let d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+const day=x=>{let d=new Date(x.date);return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+const sum=a=>a.reduce((n,x)=>n+x.amount,0);
+const catName=c=>{for(let k of['catsE','catsI'])for(let l of['ar','en']){let i=words[l][k].indexOf(c);if(i>-1)return words[lang][k][i]}return c};
+function render(){
+let w=words[lang],m=tx.filter(x=>x.currency===cur),I=m.filter(x=>x.type==='income'),O=m.filter(x=>x.type==='expense'),inc=sum(I),out=sum(O),budget=budgets[cur]||0;
+let mo=O.filter(x=>day(x).slice(0,7)===today().slice(0,7)),spent=sum(mo);
+$('balance').textContent=money(inc-out,cur);$('incomeTotal').textContent=money(inc,cur);$('expenseTotal').textContent=money(out,cur);
+$('budgetAmount').textContent=money(spent,cur)+' / '+money(budget,cur);
+let f=$('budgetFill');f.style.width=(budget?Math.min(100,spent/budget*100):0)+'%';f.style.background=budget&&spent>budget?'var(--red)':'var(--green)';
+$('spentText').textContent=w.spent+' '+money(spent,cur);
+$('remainText').textContent=budget&&spent>budget?L('تجاوزت بـ ','Over by ')+money(spent-budget,cur):w.remain+' '+money(Math.max(0,budget-spent),cur);
+let list=[...tx].sort((a,b)=>b.date.localeCompare(a.date)),none=`<div class="empty">${w.no}</div>`;
+$('recentList').innerHTML=list.slice(0,4).map(x=>itemHTML(x)).join('')||none;
+$('historyList').innerHTML=list.map(x=>itemHTML(x,true)).join('')||none;
+$('reportIncomeVal').textContent=money(inc,cur);$('reportExpenseVal').textContent=money(out,cur);$('reportNetVal').textContent=money(inc-out,cur);$('countVal').textContent=m.length;
+let by={};mo.forEach(x=>{let c=catName(x.category);by[c]=(by[c]||0)+x.amount});
+$('cats').innerHTML=`<strong>${L('مصروفات هذا الشهر حسب التصنيف','This month by category')}</strong>`+(Object.entries(by).sort((a,b)=>b[1]-a[1]).map(([c,v])=>`<div class="row" style="margin-top:12px"><span>${escapeHtml(c)}</span><b>${money(v,cur)}</b></div><div class="budget-line"><div class="budget-fill" style="width:${v/spent*100}%"></div></div>`).join('')||none);
+$('budgetInput').value=budget||'';$('monthlyLabel').textContent=w.monthly.replace('SDG',cur);
+}
+function itemHTML(x,act){let p=x.type==='income';return `<div class="transaction"><div class="bubble">${p?'↙':'↗'}</div><div style="flex:1;min-width:0"><div class="txname">${escapeHtml(catName(x.category))}${x.note?' · '+escapeHtml(x.note):''}</div><div class="txdate">${day(x)}${act?`<button class="mini" onclick="editTx(${Number(x.id)})">${L('تعديل','Edit')}</button><button class="mini" onclick="delTx(${Number(x.id)},this)">${L('حذف','Delete')}</button>`:''}</div></div><div class="amount ${p?'positive':'negative'}">${p?'+':'−'}${money(x.amount,x.currency)}</div></div>`}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));$(id).classList.add('active');document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.screen===id));render()}
+function openForm(t){editId=null;setType(t);show('formScreen');$('amountInput').value='';$('noteInput').value='';$('currencyInput').value=cur;$('dateInput').value=today();$('msg').textContent=''}
+function editTx(id){let x=tx.find(t=>t.id===id);openForm(x.type);editId=id;$('amountInput').value=x.amount;$('noteInput').value=x.note;$('currencyInput').value=x.currency;$('categoryInput').value=catName(x.category);$('dateInput').value=day(x)}
+function delTx(id,b){if(!b.classList.contains('ask')){b.classList.add('ask');b.textContent=L('تأكيد الحذف؟','Confirm delete?');return}tx=tx.filter(t=>t.id!==id);saveAll();render()}
+function saveAll(){return store('masroofi_tx',JSON.stringify(tx))&&store('masroofi_budgets',JSON.stringify(budgets))}
+function exportData(){let t=$('backup');t.value=JSON.stringify({tx,budgets});t.select();let ok=()=>$('bmsg').textContent=L('تم النسخ','Copied'),no=()=>$('bmsg').textContent=L('انسخ النص يدوياً','Copy the text manually');navigator.clipboard?navigator.clipboard.writeText(t.value).then(ok,no):no()}
+function importData(){try{let d=JSON.parse($('backup').value);if(!d.tx.every(x=>Number.isFinite(x.id)&&x.amount>0&&CUR.includes(x.currency)&&['income','expense'].includes(x.type)&&typeof x.date==='string'&&typeof x.category==='string'))throw 0;let ids=new Set(tx.map(x=>x.id));tx=tx.concat(d.tx.filter(x=>!ids.has(x.id)));Object.assign(budgets,d.budgets);saveAll();render();$('bmsg').textContent=L('تمت الاستعادة','Restored')}catch(e){$('bmsg').textContent=L('النص غير صالح، الصق النسخة كاملة','Invalid text. Paste the whole backup')}}
+function setType(t){type=t;let w=words[lang];$('expenseTab').classList.toggle('sel',t==='expense');$('incomeTab').classList.toggle('sel',t==='income');$('categoryInput').innerHTML=(t==='expense'?w.catsE:w.catsI).map(x=>`<option>${x}</option>`).join('')}
+function saveTransaction(){let amount=Number($('amountInput').value);if(!(amount>0)){$('msg').textContent=L('أدخل مبلغاً صحيحاً','Enter a valid amount');return}
+let x={id:editId||Date.now(),type,amount,category:$('categoryInput').value,note:$('noteInput').value.trim(),currency:$('currencyInput').value,date:new Date(($('dateInput').value||today())+'T12:00').toISOString()};
+tx=[x,...tx.filter(t=>t.id!==x.id)];cur=x.currency;$('viewCur').value=cur;if(!saveAll()){$('msg').textContent=L('تعذر الحفظ على هذا الجهاز','Could not save on this device');return}show('home')}
+function saveBudget(){budgets[cur]=Math.max(0,Number($('budgetInput').value)||0);saveAll();show('home')}
+function applyLanguage(){let w=words[lang],ar=lang==='ar';document.documentElement.lang=lang;document.documentElement.dir=ar?'rtl':'ltr';$('langBtn').textContent=ar?'English':'العربية';$('greeting').textContent=w.greeting;$('balanceLabel').textContent=w.balance;$('incomeLabel').textContent=w.income;$('expenseLabel').textContent=w.expense;$('addExpenseText').textContent=w.addExpense;$('addIncomeText').textContent=w.addIncome;$('budgetTitle').textContent=w.budget;$('budgetCaption').textContent=w.caption;$('editBudget').textContent=w.edit;$('recentTitle').textContent=w.recent;$('seeAll').textContent=w.all;$('formTitle').textContent=w.form;$('cancel').textContent=w.cancel;$('amountLabel').textContent=w.amount;$('categoryLabel').textContent=w.category;$('noteLabel').textContent=w.note;$('currencyLabel').textContent=w.currency;$('saveBtn').textContent=w.save;$('historyTitle').textContent=w.history;$('backHome').textContent=w.home;$('budgetPageTitle').textContent=w.budgetPage;$('monthlyLabel').textContent=w.monthly;$('saveBudgetBtn').textContent=w.saveBudget;$('budgetHint').textContent=w.hint;$('reportsTitle').textContent=w.reports;$('reportIncome').textContent=w.income;$('reportExpense').textContent=w.expense;$('reportNet').textContent=w.net;$('transactionsCount').textContent=w.count;$('expenseTab').textContent=w.expenseTab;$('incomeTab').textContent=w.incomeTab;$('noteInput').placeholder=w.notePlaceholder;$('navHome').textContent=w.home;$('navHistory').textContent=w.history;$('navBudget').textContent=w.budget;$('navReports').textContent=w.reports;$('dateLabel').textContent=L('التاريخ','Date');$('backupTitle').textContent=L('النسخ الاحتياطي','Backup');$('backupHint').textContent=L('انسخ النص واحفظه، أو الصق نسخة سابقة ثم اضغط استعادة.','Copy and keep this text, or paste a backup and restore.');$('expBtn').textContent=L('نسخ البيانات','Copy data');$('impBtn').textContent=L('استعادة','Restore');setType(type);render()}
+$('langBtn').onclick=()=>{lang=lang==='ar'?'en':'ar';store('masroofi_lang',lang);applyLanguage()};
+$('viewCur').innerHTML=CUR.map(c=>`<option>${c}</option>`).join('');$('viewCur').value=cur;$('viewCur').onchange=e=>{cur=e.target.value;store('masroofi_cur',cur);render()};
+applyLanguage();
+</script><script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js')</script></body></html>
